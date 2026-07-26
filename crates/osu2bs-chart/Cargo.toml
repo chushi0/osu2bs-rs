@@ -1,0 +1,14 @@
+[package]
+edition.workspace = true
+name = "osu2bs-chart"
+publish.workspace = true
+version.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+
+md-5.workspace = true
+rosu-map.workspace = true
+
+serde.workspace = true
+serde_json.workspace = true

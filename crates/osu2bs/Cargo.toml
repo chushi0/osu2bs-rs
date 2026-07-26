@@ -1,0 +1,13 @@
+[package]
+edition.workspace = true
+name = "osu2bs"
+publish.workspace = true
+version.workspace = true
+
+[dependencies]
+osu2bs-chart.workspace = true
+
+thiserror.workspace = true
+
+image.workspace = true
+serde_json.workspace = true
