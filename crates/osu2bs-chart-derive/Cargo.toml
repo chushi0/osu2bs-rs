@@ -1,0 +1,12 @@
+[package]
+edition.workspace = true
+name = "osu2bs-chart-derive"
+publish.workspace = true
+version.workspace = true
+
+[lib]
+proc-macro = true
+
+[dependencies]
+syn.workspace = true
+quote.workspace = true

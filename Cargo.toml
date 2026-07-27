@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/osu2bs-chart", "crates/osu2bs", "crates/osu2bs-cli"]
+members = ["crates/osu2bs-chart", "crates/osu2bs-chart-derive", "crates/osu2bs", "crates/osu2bs-cli"]
 resolver = "2"
 
 [workspace.package]
@@ -9,6 +9,7 @@ version = "0.1.0"
 
 [workspace.dependencies]
 osu2bs-chart.path = "crates/osu2bs-chart"
+osu2bs-chart-derive.path = "crates/osu2bs-chart-derive"
 osu2bs.path = "crates/osu2bs"
 
 anyhow = "1.0.104"
@@ -21,3 +22,5 @@ serde_json = {version = "1.0.151", features = ["preserve_order"]}
 image = {version = "0.25.10", default-features = false, features = ["jpeg", "png"]}
 md-5 = "0.11.0"
 rosu-map = "0.2.1"
+syn = {version = "2", features = ["full"]}
+quote = "1"

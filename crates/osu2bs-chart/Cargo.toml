@@ -5,6 +5,7 @@ publish.workspace = true
 version.workspace = true
 
 [dependencies]
+osu2bs-chart-derive.workspace = true
 thiserror.workspace = true
 
 md-5.workspace = true

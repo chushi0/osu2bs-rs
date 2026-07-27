@@ -2,12 +2,13 @@ use std::{path::PathBuf, process::Command};
 
 use anyhow::bail;
 use clap::Parser;
+use osu2bs_chart::Params;
 
 mod params_parser;
 
 /// 将 osu! beatmap (解压后的 .osz 文件夹) 转换为 Beat Saber 谱面 (bsmap)
 #[derive(Parser)]
-#[command(version, about)]
+#[command(version, about, after_help = build_after_help())]
 struct Cli {
     /// 解压后的 osz 路径（包含 .osu 文件的目录）
     src: PathBuf,
@@ -23,6 +24,19 @@ struct Cli {
     /// ffmpeg 可执行文件路径（默认在 PATH 中查找 "ffmpeg"）
     #[arg(long)]
     ffmpeg: Option<String>,
+}
+
+fn build_after_help() -> &'static str {
+    use std::sync::LazyLock;
+    static HELP: LazyLock<String> = LazyLock::new(|| {
+        let mut s = String::from("转换参数说明（--set K=V 可覆盖）：\n");
+        for (name, desc) in Params::description() {
+            use std::fmt::Write;
+            let _ = writeln!(s, "  {name:20}  {desc}");
+        }
+        s
+    });
+    HELP.as_str()
 }
 
 fn probe_ffmpeg(path: &str) -> bool {
