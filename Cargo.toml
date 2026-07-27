@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/osu2bs-chart", "crates/osu2bs"]
+members = ["crates/osu2bs-chart", "crates/osu2bs", "crates/osu2bs-cli"]
 resolver = "2"
 
 [workspace.package]
@@ -12,6 +12,7 @@ osu2bs-chart.path = "crates/osu2bs-chart"
 osu2bs.path = "crates/osu2bs"
 
 anyhow = "1.0.104"
+clap = {version = "4", features = ["derive"]}
 thiserror = "2.0.19"
 
 serde = {version = "1.0.229", features = ["derive"]}

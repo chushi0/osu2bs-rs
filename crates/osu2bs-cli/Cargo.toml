@@ -1,0 +1,13 @@
+[package]
+edition.workspace = true
+name = "osu2bs-cli"
+publish.workspace = true
+version.workspace = true
+
+[dependencies]
+osu2bs.workspace = true
+osu2bs-chart.workspace = true
+
+anyhow.workspace = true
+clap.workspace = true
+serde_json.workspace = true
